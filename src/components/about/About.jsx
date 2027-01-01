@@ -2,11 +2,9 @@ import { motion } from "framer-motion";
 import { fadeUp, inViewProps, stagger } from "../../lib/motion";
 
 const roles = [
-  "Software Engineer",
-  "Product Builder",
-  "Creative Technologist",
-  "Digital Solutions Developer",
-  "AI Explorer",
+  "Web developer",
+  "Mobile app developer",
+  "Product builder",
 ];
 
 function About() {
@@ -14,21 +12,21 @@ function About() {
     <section id="about" className="overflow-hidden bg-black text-cream">
       <div className="shell pt-24 md:pt-36">
         <motion.h2 {...inViewProps} variants={fadeUp} className="max-w-5xl text-section font-extrabold text-yellow">
-          Engineering, design and product thinking in one person.
+          One developer, from first idea to launch.
         </motion.h2>
 
         <div className="mt-12 grid gap-x-16 gap-y-10 md:mt-16 lg:grid-cols-12">
           <motion.div {...inViewProps} variants={stagger(0.1)} className="lg:order-2 lg:col-span-6 lg:pb-36">
             <motion.p variants={fadeUp} className="text-title font-bold">
-              I build software people can rely on, and I care about how it feels
-              to use.
+              I build websites and apps people can rely on, and I care about how
+              they feel to use.
             </motion.p>
 
             <motion.div variants={fadeUp} className="mt-7 max-w-xl space-y-5 text-lg leading-relaxed text-[#d1d1d1]">
               <p>
                 Before I write any code, I want to understand the problem and the
-                people who live with it. Then I work in stages, from architecture
-                to interface to iteration, so each decision has a reason behind it.
+                people who live with it. Then I design, build and test in stages,
+                so you can see progress and give feedback along the way.
               </p>
               <p>
                 That is how I built TeamHub, a workspace where teams talk and
@@ -36,8 +34,8 @@ function About() {
                 check in to services.
               </p>
               <p>
-                I use AI and automation where they make someone&rsquo;s work
-                easier, and leave them out where they don&rsquo;t.
+                You deal with me directly the whole way through, and I stay on
+                after launch to fix bugs and make small adjustments.
               </p>
             </motion.div>
 
