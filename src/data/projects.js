@@ -1,8 +1,41 @@
-// Selected work. Only give a project a `liveUrl` if visitors should be able
-// to open it: the showcase renders no link, frame or URL without one.
+// Selected work, in display order. Only give a project a `liveUrl` or
+// `sourceUrl` if visitors should be able to open it: the showcase renders no
+// link, frame or URL without one.
 // Images live in public/images/projects as {image}-desktop-960.webp,
 // {image}-desktop-1920.webp (16:10) and {image}-mobile-480.webp (390:844).
 export const projects = [
+  {
+    id: "teamhub",
+    name: "TeamHub",
+    category: "Flagship project, team collaboration platform",
+    image: "teamhub",
+    desktopAlt:
+      "TeamHub messages on desktop, with a list of channels beside a team conversation",
+    mobileAlt: "A TeamHub conversation on a phone",
+    description:
+      "TeamHub is a collaborative productivity platform that helps teams manage their workspaces, talk to each other and organise their work in one place.",
+    focus:
+      "Secure sign-up and sign-in, shared workspaces, real-time channels and direct messages, project boards, and data that stays saved between sessions.",
+    stack: ["React", "Vite", "Supabase Auth", "Supabase Realtime", "PostgreSQL"],
+    liveUrl: "https://teamhub.alphayohanna.com",
+    liveLabel: "View Live",
+    sourceUrl: "https://github.com/Alpha-Yohanna/TeamHub",
+    // Real screens from the app, filled with sample people and content.
+    gallery: [
+      {
+        image: "teamhub-dashboard",
+        alt: "TeamHub dashboard with member, project and task totals above an activity chart",
+        caption: "The dashboard gives workspace owners a quick view of people, projects and activity.",
+      },
+      {
+        image: "teamhub-board",
+        alt: "A TeamHub project board with tasks sorted into columns by progress",
+        caption: "Project boards show what is planned, in progress, in review and done. All screens use sample data.",
+      },
+    ],
+    flagship: true,
+    wide: true,
+  },
   {
     id: "digital-agency",
     name: "Digital Agency Website",

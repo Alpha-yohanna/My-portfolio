@@ -12,7 +12,7 @@ function ProjectVisual({ project }) {
   const base = `/images/projects/${project.image}`;
 
   return (
-    <motion.div ref={ref} {...inViewProps} className="group relative overflow-hidden bg-sand">
+    <motion.div ref={ref} {...inViewProps} className={clsx("group relative overflow-hidden", project.flagship ? "bg-yellow" : "bg-sand")}>
       <div className={clsx("relative", project.wide ? "p-[5%] pr-[13%]" : "p-[5%] pr-[19%]")}>
         <img
           src={`${base}-desktop-960.webp`}
@@ -49,8 +49,34 @@ function ProjectVisual({ project }) {
   );
 }
 
+function ProjectGallery({ items }) {
+  return (
+    <div className="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:gap-x-8">
+      {items.map(({ image, alt, caption }) => (
+        <motion.figure key={image} {...inViewProps}>
+          <div className="relative overflow-hidden bg-yellow p-[5%]">
+            <img
+              src={`/images/projects/${image}-960.webp`}
+              srcSet={`/images/projects/${image}-960.webp 960w, /images/projects/${image}-1920.webp 1920w`}
+              sizes="(min-width: 1400px) 580px, (min-width: 640px) 42vw, 82vw"
+              width="1600"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+              alt={alt}
+              className="h-auto w-full"
+            />
+            <motion.span aria-hidden="true" variants={curtain} className="absolute -inset-px origin-bottom bg-cream" />
+          </div>
+          <figcaption className="mt-4 max-w-md leading-relaxed text-muted">{caption}</figcaption>
+        </motion.figure>
+      ))}
+    </div>
+  );
+}
+
 function ProjectShowcase({ project }) {
-  const { name, category, description, focus, stack, liveUrl, wide } = project;
+  const { name, category, description, focus, stack, liveUrl, liveLabel, sourceUrl, gallery, flagship, wide } = project;
 
   return (
     <article className={clsx("flex flex-col", wide && "lg:col-span-2")}>
@@ -62,19 +88,19 @@ function ProjectShowcase({ project }) {
         className={clsx("mt-8 grid gap-8", wide && "lg:grid-cols-12 lg:gap-10")}
       >
         <div className={clsx(wide && "lg:col-span-5")}>
-          <h3 className="text-title font-extrabold">{name}</h3>
+          <h3 className={clsx("font-extrabold", flagship ? "text-section" : "text-title")}>{name}</h3>
           <p className="mt-2 text-lg text-muted">{category}</p>
           {liveUrl && (
-            <Button
-              as="a"
-              href={liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              arrow="external"
-              className="mt-7"
-            >
-              Visit Live Project
-            </Button>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button as="a" href={liveUrl} target="_blank" rel="noopener noreferrer" arrow="external">
+                {liveLabel ?? "Visit Live Project"}
+              </Button>
+              {sourceUrl && (
+                <Button as="a" href={sourceUrl} target="_blank" rel="noopener noreferrer" variant="outline">
+                  View Source
+                </Button>
+              )}
+            </div>
           )}
         </div>
 
@@ -92,6 +118,7 @@ function ProjectShowcase({ project }) {
           </dl>
         </div>
       </motion.div>
+      {gallery && <ProjectGallery items={gallery} />}
     </article>
   );
 }

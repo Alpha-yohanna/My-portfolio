@@ -10,8 +10,8 @@ function SelectedWork() {
         <motion.div {...inViewProps} variants={fadeUp} className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <h2 className="text-section font-extrabold lg:col-span-7">Selected work</h2>
           <p className="max-w-lg text-lg leading-relaxed text-muted lg:col-span-5">
-            Websites and digital products for an agency, a church, a skincare
-            clinic and a solar company.
+            A team collaboration platform, followed by websites for an agency,
+            a church, a skincare clinic and a solar company.
           </p>
         </motion.div>
 
