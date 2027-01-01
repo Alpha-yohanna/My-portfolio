@@ -1,28 +1,24 @@
 import About from "../components/about/About";
-import Contact from "../components/contact/Contact";
-import Expertise from "../components/expertise/Expertise";
 import Hero from "../components/hero/Hero";
-import Process from "../components/process/Process";
-import SelectedWork from "../components/work/SelectedWork";
+import ProjectShowcase from "../components/projects/ProjectShowcase";
+import Services from "../components/services/Services";
 import Testimonials from "../components/testimonials/Testimonials";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 function HomePage() {
   usePageMeta({
-    title: "Alpha Yohanna | Software Engineer and Product Builder",
+    title: "Alpha Yohanna | Web and Mobile Developer",
     description:
-      "Alpha Yohanna is a software engineer and product builder creating responsive web applications, backend systems and practical AI features that solve real problems.",
+      "Alpha Yohanna is a web and mobile developer who designs and builds professional websites and mobile apps for businesses and individuals.",
   });
 
   return (
     <>
       <Hero />
-      <SelectedWork />
-      <Expertise />
+      <ProjectShowcase />
+      <Services />
       <About />
-      <Process />
       <Testimonials />
-      <Contact />
     </>
   );
 }

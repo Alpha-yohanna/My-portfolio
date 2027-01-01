@@ -5,15 +5,23 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.alphayohanna.com/products/verirent</loc>
+    <loc>https://www.alphayohanna.com/projects/teamhub</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.alphayohanna.com/products/yangnews</loc>
+    <loc>https://www.alphayohanna.com/projects/digital-agency</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.alphayohanna.com/products/lifeline</loc>
+    <loc>https://www.alphayohanna.com/projects/dominion-city</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.alphayohanna.com/projects/premium-aesthetic</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.alphayohanna.com/projects/phalz-solar</loc>
     <priority>0.7</priority>
   </url>
   <url>

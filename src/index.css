@@ -62,28 +62,118 @@ p {
     @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
   }
 
-  /* Lines a full-width scroller up with the left edge of .shell. */
-  .shell-gutter {
-    --gutter: max(1.25rem, calc((100vw - 1400px) / 2 + 3rem));
-    padding-inline: var(--gutter);
-    scroll-padding-inline: var(--gutter);
-    scrollbar-width: none;
+  /* The floating header. The open menu repeats it in the same place, so the
+     logo and button don't move when the menu opens. */
+  .header-frame {
+    @apply px-3 pt-3 sm:px-5 sm:pt-4 lg:px-8;
   }
 
-  @screen sm {
-    .shell-gutter {
-      --gutter: max(2rem, calc((100vw - 1400px) / 2 + 3rem));
-    }
+  .header-bar {
+    @apply mx-auto flex h-[4.5rem] max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-5;
   }
 
-  @screen lg {
-    .shell-gutter {
-      --gutter: max(3rem, calc((100vw - 1400px) / 2 + 3rem));
-    }
+  .menu-button {
+    @apply -mr-2 flex h-12 min-w-12 items-center justify-center gap-4 px-2 font-semibold;
+  }
+
+  .menu-icon {
+    @apply relative block h-[18px] w-8;
+  }
+
+  .menu-icon > span {
+    @apply absolute left-0 top-0 h-0.5 w-full bg-current;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .menu-icon > span:nth-child(2) {
+    transform: translateY(8px);
+  }
+
+  .menu-icon > span:nth-child(3) {
+    transform: translateY(16px);
+  }
+
+  .menu-button:hover .menu-icon > span:first-child {
+    transform: scaleX(0.7);
+    transform-origin: right;
+  }
+
+  .menu-button:hover .menu-icon > span:nth-child(3) {
+    transform: translateY(16px) scaleX(0.7);
+    transform-origin: left;
   }
 
   .text-link {
     @apply font-semibold underline decoration-2 underline-offset-4 transition-[text-underline-offset] duration-300 ease-premium hover:underline-offset-8;
+  }
+}
+
+/* The menu is drawn down like a blind, and back up when it closes. Browsers
+   without support for these transitions open and close it at once. */
+.menu {
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 0.7s cubic-bezier(0.76, 0, 0.24, 1),
+    overlay 0.7s allow-discrete,
+    display 0.7s allow-discrete;
+}
+
+.menu[open] {
+  clip-path: inset(0);
+}
+
+@starting-style {
+  .menu[open] {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+.menu[open] .menu-item {
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(250ms + var(--i, 0) * 60ms);
+}
+
+.menu .menu-icon > span:first-child,
+.menu .menu-button:hover .menu-icon > span:first-child {
+  transform: translateY(8px) rotate(45deg);
+  transform-origin: center;
+}
+
+.menu .menu-icon > span:nth-child(2) {
+  transform: translateY(8px) scaleX(0);
+}
+
+.menu .menu-icon > span:nth-child(3),
+.menu .menu-button:hover .menu-icon > span:nth-child(3) {
+  transform: translateY(8px) rotate(-45deg);
+  transform-origin: center;
+}
+
+.menu[open] .menu-icon > span {
+  animation: unfold 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s backwards;
+}
+
+.menu[open] .menu-icon > span:nth-child(2) {
+  --from: 8px;
+}
+
+.menu[open] .menu-icon > span:nth-child(3) {
+  --from: 16px;
+}
+
+@keyframes unfold {
+  from {
+    transform: translateY(var(--from, 0));
+  }
+}
+
+.page-in {
+  animation: page-in 0.6s ease-out backwards;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
   }
 }
 
