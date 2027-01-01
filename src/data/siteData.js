@@ -3,6 +3,7 @@ export const contactInfo = {
   phoneTel: "+2348033199422",
   email: "alphayohanna33@gmail.com",
   whatsapp: "https://wa.me/2348033199422",
+  calendly: "https://calendly.com/alphayohanna33/new-meeting",
 };
 
 export const socialLinks = [

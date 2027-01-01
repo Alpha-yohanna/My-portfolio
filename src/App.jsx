@@ -1,5 +1,6 @@
 import { MotionConfig } from "framer-motion";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import Chat from "./components/chat/Chat";
 import Footer from "./components/Footer";
 import Nav from "./components/navigation/Nav";
 import BookingPage from "./pages/BookingPage";
@@ -43,6 +44,7 @@ function AppShell() {
       </main>
 
       <Footer />
+      <Chat />
     </>
   );
 }

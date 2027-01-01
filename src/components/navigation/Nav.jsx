@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import clsx from "clsx";
 import { Link } from "react-router-dom";
 import { navItems, navPath } from "../../data/navigation";
+import { useHideOnScroll } from "../../hooks/useHideOnScroll";
 import { getLenis } from "../../lib/lenisSingleton";
 import Button from "../ui/Button";
 import Logo from "../ui/Logo";
@@ -9,22 +10,8 @@ import Menu from "./Menu";
 import MenuIcon from "./MenuIcon";
 
 function Nav() {
-  const [hidden, setHidden] = useState(false);
+  const hidden = useHideOnScroll();
   const [menuOpen, setMenuOpen] = useState(false);
-  const lastScrollY = useRef(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const y = window.scrollY;
-      // Ignore tiny movements so the bar doesn't flicker on touch screens.
-      if (Math.abs(y - lastScrollY.current) < 6) return;
-      setHidden(y > lastScrollY.current && y > 240);
-      lastScrollY.current = y;
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const openMenu = () => {
     getLenis()?.stop();

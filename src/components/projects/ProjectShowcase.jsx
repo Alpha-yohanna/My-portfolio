@@ -1,4 +1,3 @@
-import clsx from "clsx";
 import { motion } from "framer-motion";
 import { projects } from "../../data/projects";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
@@ -21,9 +20,6 @@ function ProjectShowcase() {
         <h2 id="projects-heading" className="text-section font-extrabold">
           Websites and apps I&rsquo;ve built
         </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-          For a team, an agency, a church, a skincare clinic and a solar company.
-        </p>
       </motion.div>
 
       <div role="region" aria-roledescription="carousel" aria-label="Projects" className="mt-12 md:mt-16">
@@ -48,30 +44,10 @@ function ProjectShowcase() {
           {projects[index].name}, project {index + 1} of {count}
         </p>
 
-        <div className="shell mt-10 flex items-center justify-center gap-3 sm:gap-6 md:mt-14">
+        <div className="shell mt-8 flex items-center justify-center gap-3 md:mt-12">
           <button type="button" onClick={() => step(-1)} aria-label="Previous project" className={controlClass}>
             <Arrow className="h-5 w-5 rotate-180" />
           </button>
-
-          <div className="flex">
-            {projects.map(({ id, name }, slot) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => goTo(slot)}
-                aria-label={`Show ${name}`}
-                aria-current={slot === index ? "true" : undefined}
-                className="group grid h-12 w-8 place-items-center sm:w-12"
-              >
-                <span
-                  className={clsx(
-                    "h-[3px] w-5 transition-colors duration-500 sm:w-9",
-                    slot === index ? "bg-black" : "bg-black/20 group-hover:bg-black/50",
-                  )}
-                />
-              </button>
-            ))}
-          </div>
 
           <button type="button" onClick={() => step(1)} aria-label="Next project" className={controlClass}>
             <Arrow className="h-5 w-5" />

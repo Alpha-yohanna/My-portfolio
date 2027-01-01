@@ -1,19 +1,12 @@
-// The quote, name and role below are copied word for word from
-// digitalagency.alphayohanna.com, where the same card is repeated ten times.
-// Set `confirmed` to true once you have checked that this is a real client who
-// is happy to be quoted. Unconfirmed entries appear only while developing and
-// are left out of the public site.
-//
-// Add `photo: "/images/testimonials/name.webp"` to show a client's own picture.
-// Without one, the card shows their initials.
-const entries = [
+// Only add words a real client has written or approved. One testimonial is shown
+// large; two or more become a sliding row with arrows.
+export const testimonials = [
   {
     quote:
-      "Thank You for your service. I am very pleased with the result. I have seen exponential growth in my business and it is all thanks to your amazing service.",
-    name: "Emily Stones",
-    role: "CEO, Marketing Guru",
-    confirmed: false,
+      "The new website gives our company a more professional and trustworthy online presence. Since its launch, we\u2019ve received numerous inquiries. Thank you for the excellent work and creativity!",
+    name: "CEO, Phalz Solar Energy",
+    role: "Chief Executive Officer",
+    photo: "/images/testimonials/phalz-ceo.webp",
+    projectId: "phalz-solar",
   },
 ];
-
-export const testimonials = entries.filter(({ confirmed }) => confirmed || import.meta.env.DEV);

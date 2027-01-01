@@ -14,7 +14,7 @@ import NotFoundPage from "./NotFoundPage";
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
 function Project({ project }) {
-  const { name, category, description, features, stack, note, liveUrl, sourceUrl, ground, gallery = [] } = project;
+  const { name, category, description, features, stack, note, liveUrl, ground, gallery = [] } = project;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const dark = ground === "black";
 
@@ -40,16 +40,9 @@ function Project({ project }) {
               <div className="rise lg:col-span-5" style={{ "--i": 2 }}>
                 <p className="max-w-lg text-lg leading-relaxed">{description}</p>
                 {liveUrl && (
-                  <div className="mt-7 flex flex-wrap gap-3">
-                    <Button as="a" href={liveUrl} {...external} variant={dark ? "yellow" : "black"} arrow="external">
-                      Visit Website
-                    </Button>
-                    {sourceUrl && (
-                      <Button as="a" href={sourceUrl} {...external} variant={dark ? "light" : "outline"}>
-                        View Source
-                      </Button>
-                    )}
-                  </div>
+                  <Button as="a" href={liveUrl} {...external} variant={dark ? "yellow" : "black"} arrow="external" className="mt-7">
+                    View Live Website
+                  </Button>
                 )}
               </div>
             </div>

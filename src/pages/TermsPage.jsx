@@ -2,48 +2,12 @@ import { Link } from "react-router-dom";
 import Button from "../components/ui/Button";
 import PageHeader from "../components/ui/PageHeader";
 import { contactInfo } from "../data/siteData";
+import { terms } from "../data/terms";
 import { usePageMeta } from "../hooks/usePageMeta";
 
-const terms = [
-  <>
-    A <strong>50% upfront, non-refundable payment</strong> is
-    required to start the project. The remaining balance is paid at agreed
-    milestones after approval.
-  </>,
-  <>
-    The project includes <strong>one meeting per week</strong>.
-    Additional meetings may incur extra charges.
-  </>,
-  <>
-    Work will follow the agreed project scope. Extra features, major changes,
-    or additional revisions may require extra time and payment.
-  </>,
-  <>
-    Timely feedback and approvals help keep the project on schedule. Delays
-    may extend the delivery timeline.
-  </>,
-  <>
-    If the project is cancelled, payments made are non-refundable, and
-    completed work beyond the last paid milestone must be paid for.
-  </>,
-  <>
-    Only paid work will be delivered. Ownership of the final project
-    transfers to the client after full payment.
-  </>,
-  <>
-    <strong>7–14 days of free post-launch support</strong> is
-    included for bug fixes and minor adjustments. New features or ongoing
-    maintenance will be billed separately.
-  </>,
-  <>
-    Important approvals and project communication should be made through
-    <strong> WhatsApp or email</strong>.
-  </>,
-  <>
-    By making the initial payment, the client confirms they have read and
-    agreed to these terms.
-  </>,
-];
+// Odd pieces are the ones that sat between ** marks.
+const withBold = (text) =>
+  text.split("**").map((part, index) => (index % 2 ? <strong key={index}>{part}</strong> : part));
 
 function TermsPage() {
   usePageMeta({
@@ -64,7 +28,7 @@ function TermsPage() {
             {terms.map((term, index) => (
               <li key={index} className="grid grid-cols-[2rem_1fr] gap-x-4 border-b border-black/20 py-6 text-lg leading-relaxed">
                 <span aria-hidden="true" className="font-extrabold">{index + 1}</span>
-                <span>{term}</span>
+                <span>{withBold(term)}</span>
               </li>
             ))}
           </ol>

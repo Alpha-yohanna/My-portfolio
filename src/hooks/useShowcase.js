@@ -81,11 +81,13 @@ export function useShowcase({ count, reducedMotion = false }) {
       if (Math.abs(offset.y) > Math.abs(offset.x)) return;
       position.stop();
       panStart.current = position.get();
-      justDragged.current = true;
       setPlaying(false);
     },
     onPan: (_, { offset }) => {
-      if (panStart.current !== null) position.set(panStart.current - offset.x / slideStep());
+      if (panStart.current === null) return;
+      // A finger slides a little during a normal tap, which should still count.
+      if (Math.abs(offset.x) > 12) justDragged.current = true;
+      position.set(panStart.current - offset.x / slideStep());
     },
     onPanEnd: (_, { velocity }) => {
       if (panStart.current === null) return;

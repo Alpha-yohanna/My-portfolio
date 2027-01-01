@@ -31,8 +31,8 @@ function Footer() {
 
           <motion.div variants={fadeUp} className="mt-10 flex flex-col gap-8 md:mt-14 md:flex-row md:items-end md:justify-between">
             <p className="max-w-lg text-lg leading-relaxed md:text-xl md:leading-relaxed">
-              Tell me about your business and what you need. A rough idea is
-              enough for us to start talking.
+              Tell me about your business or brand and what you need. A rough
+              idea is enough for us to start talking.
             </p>
             <Button as={Link} to="/booking" arrow="forward" className="!min-h-16 shrink-0 !px-9 !text-lg">
               Start a Project
@@ -59,14 +59,14 @@ function Footer() {
       </section>
 
       <div className="overflow-hidden bg-black text-cream">
-        <div className="shell pb-8 pt-16 md:pt-24">
+        <div className="shell pb-28 pt-16 md:pt-24">
           <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-12">
             <div className="col-span-2 md:col-span-6">
               <Link to="/" aria-label="Alpha Yohanna, home" className="inline-block">
                 <Logo inverted />
               </Link>
               <p className="mt-6 max-w-sm text-lg leading-relaxed text-[#d1d1d1]">
-                I build websites and mobile apps for businesses and individuals.
+                I build websites and mobile apps for businesses, brands and celebrities.
               </p>
             </div>
 
