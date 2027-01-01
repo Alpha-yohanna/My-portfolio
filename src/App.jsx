@@ -1,48 +1,55 @@
-import { useState } from "react";
+import { MotionConfig } from "framer-motion";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Footer from "./components/Footer";
 import Nav from "./components/navigation/Nav";
-import LoadingScreen from "./components/loading/LoadingScreen";
 import BookingPage from "./pages/BookingPage";
 import HomePage from "./pages/HomePage";
-import TermsPage from "./pages/TermsPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import ProductCaseStudyPage from "./pages/ProductCaseStudyPage";
+import TermsPage from "./pages/TermsPage";
+import { useHashScroll } from "./hooks/useHashScroll";
 import { useLenis } from "./hooks/useLenis";
 import { useReducedMotion } from "./hooks/useReducedMotion";
-import { useHashScroll } from "./hooks/useHashScroll";
 
 function AppShell() {
-  const [loading, setLoading] = useState(true);
   const reducedMotion = useReducedMotion();
 
-  useLenis(!reducedMotion && !loading);
+  useLenis(!reducedMotion);
   useHashScroll();
 
   return (
-    <div className="min-h-screen bg-obsidian font-sans text-ink">
-      {loading && <LoadingScreen onComplete={() => setLoading(false)} />}
+    <>
+      <a
+        href="#main"
+        className="fixed left-4 top-4 z-[100] -translate-y-24 bg-black px-5 py-3 font-semibold text-yellow focus:translate-y-0"
+      >
+        Skip to content
+      </a>
 
       <Nav />
 
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <Routes>
-          <Route path="/" element={<HomePage heroReady={!loading} />} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/booking" element={<BookingPage />} />
           <Route path="/products/:slug" element={<ProductCaseStudyPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
 
       <Footer />
-    </div>
+    </>
   );
 }
 
 function App() {
   return (
-    <BrowserRouter>
-      <AppShell />
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <AppShell />
+      </BrowserRouter>
+    </MotionConfig>
   );
 }
 

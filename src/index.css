@@ -2,166 +2,92 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Self-hosted so the brand typeface never waits on a third-party request. */
+@font-face {
+  font-family: "Wix Madefor Text";
+  src: url("./assets/fonts/wix-madefor-text-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  color-scheme: dark;
-
-  --color-obsidian: #08080a;
-  --color-obsidian-raised: #131316;
-  --color-ink: #f4f3ee;
-  --color-ink-dim: #9a9a94;
-  --color-accent: #f28c28;
-  --color-accent-soft: #f6a555;
-
-  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-fast: 300ms;
-  --duration-base: 600ms;
-  --duration-slow: 1000ms;
+  color-scheme: light;
 }
 
 html {
   scroll-behavior: smooth;
+  background: #000;
+}
+
+/* Lenis drives scrolling itself; native smoothing on top of it stutters. */
+html.lenis {
+  height: auto;
+  scroll-behavior: auto;
+}
+
+html.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
   min-height: 100vh;
-  background: var(--color-obsidian);
-  color: var(--color-ink);
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
+  background: #fffdf5;
+  color: #000;
+  -webkit-font-smoothing: antialiased;
 }
 
-* {
-  box-sizing: border-box;
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
-.glass-surface {
-  background: rgba(244, 243, 238, 0.07);
-  border: 1px solid rgba(244, 243, 238, 0.16);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: #000;
+  color: #ffff00;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent-soft);
-  outline-offset: 3px;
-  border-radius: 2px;
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
 }
 
-@keyframes hero-breathe {
-  0%,
-  100% {
-    transform: scale(0.95);
-    opacity: 0.45;
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
   }
-  50% {
-    transform: scale(1.05);
-    opacity: 0.85;
+
+  .text-link {
+    @apply font-semibold underline decoration-2 underline-offset-4 transition-[text-underline-offset] duration-300 ease-premium hover:underline-offset-8;
   }
 }
 
-.hero-breathe {
-  animation-name: hero-breathe;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  transform-origin: center;
-  will-change: transform, opacity;
-}
-
-.hero-parallax {
-  transition: transform 0.5s var(--ease-premium);
-  will-change: transform;
-}
-
-@keyframes hero-ember-dot-glow {
-  0%,
-  84%,
-  100% {
-    background-color: rgba(255, 255, 255, 0.6);
-    box-shadow: none;
-  }
-  88%,
-  93% {
-    background-color: #f28c28;
-    box-shadow: 0 0 8px rgba(242, 140, 40, 0.55);
-  }
-  97% {
-    background-color: rgba(255, 255, 255, 0.6);
-    box-shadow: none;
-  }
-}
-
-.hero-ember-dot {
-  animation-name: hero-ember-dot-glow;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  will-change: background-color, box-shadow;
-}
-
-.hero-ember-spin {
-  pointer-events: none;
-}
-
-@keyframes hero-ember-fly {
-  0%,
-  74% {
+@keyframes rise {
+  from {
     opacity: 0;
-    transform: translateX(0) scale(1);
+    transform: translateY(24px);
   }
-  78% {
-    opacity: 1;
-    transform: translateX(0) scale(1.15);
-  }
-  86% {
-    opacity: 1;
-    transform: translateX(var(--ember-mid, 8px)) scale(1);
-  }
-  100% {
+}
+
+@keyframes portrait-in {
+  from {
     opacity: 0;
-    transform: translateX(var(--ember-distance, 16px)) scale(0.45);
+    transform: translateX(40px);
   }
 }
 
-.hero-ember-particle {
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: 2px;
-  height: 2px;
-  border-radius: 9999px;
-  background: #f28c28;
-  box-shadow:
-    0 0 10px rgba(242, 140, 40, 0.5),
-    0 0 3px rgba(242, 140, 40, 0.9);
-  opacity: 0;
-  animation-name: hero-ember-fly;
-  animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
-  animation-iteration-count: infinite;
-  will-change: transform, opacity;
+.rise {
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
 }
 
-.hero-ember-particle--streak {
-  width: 7px;
-  height: 1.5px;
-  border-radius: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-ember-dot {
-    animation: none;
-    background-color: rgba(242, 140, 40, 0.35);
-    box-shadow: none;
-  }
-
-  .hero-ember-particle {
-    animation: none;
-    opacity: 0;
-  }
+.portrait-in {
+  animation: portrait-in 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -173,8 +99,8 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }

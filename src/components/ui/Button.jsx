@@ -1,51 +1,35 @@
-import { motion } from "framer-motion";
 import clsx from "clsx";
-import { ease, duration } from "../../lib/motion";
+import Arrow from "./Arrow";
 
 const variants = {
-  primary:
-    "bg-ink text-obsidian hover:bg-white",
-  secondary:
-    "glass-surface text-ink hover:border-ink/20",
-  ghost:
-    "text-ink/80 hover:text-ink",
+  black: "border-black bg-black text-white hover:text-yellow",
+  yellow: "border-yellow bg-yellow text-black hover:border-cream hover:bg-cream",
+  outline: "border-black text-black hover:bg-black hover:text-yellow",
 };
 
-const motionComponentCache = new Map([
-  ["button", motion.create("button")],
-  ["a", motion.create("a")],
-]);
-
-function getMotionComponent(as) {
-  if (!motionComponentCache.has(as)) {
-    motionComponentCache.set(as, motion.create(as));
-  }
-  return motionComponentCache.get(as);
-}
-
-function Button({
-  as = "button",
-  variant = "primary",
-  className,
-  children,
-  ...props
-}) {
-  const MotionComponent = getMotionComponent(as);
-
+// `arrow` is "forward" for links within the site and "external" for links out.
+function Button({ as: Tag = "button", variant = "black", arrow, className, children, ...props }) {
   return (
-    <MotionComponent
-      whileHover={{ y: -2 }}
-      whileTap={{ y: 0, scale: 0.98 }}
-      transition={{ duration: duration.fast, ease: ease.premium }}
+    <Tag
       className={clsx(
-        "inline-flex items-center justify-center gap-2 rounded-2xl px-7 py-3.5 text-sm font-medium tracking-wide transition-colors",
+        "group/button inline-flex min-h-[3.5rem] items-center justify-center gap-3 border-2 px-7 py-3 text-base font-semibold transition-colors duration-300 ease-premium active:translate-y-px",
         variants[variant],
         className,
       )}
       {...props}
     >
       {children}
-    </MotionComponent>
+      {arrow && (
+        <span
+          className={clsx(
+            "transition-transform duration-300 ease-premium group-hover/button:translate-x-1",
+            arrow === "external" && "group-hover/button:-translate-y-1",
+          )}
+        >
+          <Arrow external={arrow === "external"} />
+        </span>
+      )}
+    </Tag>
   );
 }
 

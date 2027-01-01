@@ -1,19 +1,17 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import GlassPanel from "../components/ui/GlassPanel";
 import Button from "../components/ui/Button";
+import PageHeader from "../components/ui/PageHeader";
 import { contactInfo } from "../data/siteData";
-import { fadeUp, staggerChildren } from "../lib/motion";
-import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 const terms = [
   <>
-    A <strong className="text-ink">50% upfront, non-refundable payment</strong> is
+    A <strong>50% upfront, non-refundable payment</strong> is
     required to start the project. The remaining balance is paid at agreed
     milestones after approval.
   </>,
   <>
-    The project includes <strong className="text-ink">one meeting per week</strong>.
+    The project includes <strong>one meeting per week</strong>.
     Additional meetings may incur extra charges.
   </>,
   <>
@@ -33,13 +31,13 @@ const terms = [
     transfers to the client after full payment.
   </>,
   <>
-    <strong className="text-ink">7–14 days of free post-launch support</strong> is
+    <strong>7–14 days of free post-launch support</strong> is
     included for bug fixes and minor adjustments. New features or ongoing
     maintenance will be billed separately.
   </>,
   <>
     Important approvals and project communication should be made through
-    <strong className="text-ink"> WhatsApp or email</strong>.
+    <strong> WhatsApp or email</strong>.
   </>,
   <>
     By making the initial payment, the client confirms they have read and
@@ -48,99 +46,53 @@ const terms = [
 ];
 
 function TermsPage() {
-  useDocumentTitle("Project Terms — Alpha Yohanna");
+  usePageMeta({
+    title: "Project Terms | Alpha Yohanna",
+    description:
+      "The payment, scope, delivery and support terms for working with Alpha Yohanna on a project.",
+  });
 
   return (
-    <section className="px-5 pb-16 pt-32 md:pb-24 md:pt-40">
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={staggerChildren(0.08)}
-        className="mx-auto max-w-3xl"
-      >
-        <GlassPanel className="p-8 sm:p-10">
-          <motion.p
-            variants={fadeUp}
-            className="font-mono text-xs uppercase tracking-[0.3em] text-accent-soft"
-          >
-            Project Agreement &amp; Booking Terms
-          </motion.p>
+    <>
+      <PageHeader title="Project terms">
+        <p>Please review the terms below before confirming your project.</p>
+      </PageHeader>
 
-          <motion.h1
-            variants={fadeUp}
-            className="mt-4 font-display text-display-md text-ink"
-          >
-            Project Terms
-          </motion.h1>
-
-          <motion.p
-            variants={fadeUp}
-            className="mt-5 text-base leading-8 text-ink-dim"
-          >
-            Please review the terms below before confirming your project.
-          </motion.p>
-
-          <motion.ul
-            variants={staggerChildren(0.04)}
-            className="mt-8 space-y-4"
-          >
+      <section className="shell grid gap-14 py-20 md:py-28 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-8">
+          <ol className="border-t-2 border-black">
             {terms.map((term, index) => (
-              <motion.li
-                key={index}
-                variants={fadeUp}
-                className="flex gap-3 text-left text-sm leading-7 text-ink-dim sm:text-base"
-              >
-                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent-soft" />
+              <li key={index} className="grid grid-cols-[2rem_1fr] gap-x-4 border-b border-black/20 py-6 text-lg leading-relaxed">
+                <span aria-hidden="true" className="font-extrabold">{index + 1}</span>
                 <span>{term}</span>
-              </motion.li>
+              </li>
             ))}
-          </motion.ul>
-
-          <motion.div
-            variants={fadeUp}
-            className="mt-10 rounded-2xl border border-white/5 bg-obsidian-200/60 p-6"
-          >
-            <h2 className="font-display text-lg text-ink">
-              Reach out directly
-            </h2>
-            <div className="mt-4 space-y-3 text-sm text-ink-dim">
-              <p>
-                Email:{" "}
-                <a
-                  href={`mailto:${contactInfo.email}`}
-                  className="text-accent-soft underline-offset-4 hover:underline"
-                >
-                  {contactInfo.email}
-                </a>
-              </p>
-              <p>
-                WhatsApp:{" "}
-                <a
-                  href={contactInfo.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-accent-soft underline-offset-4 hover:underline"
-                >
-                  {contactInfo.phoneDisplay}
-                </a>
-              </p>
-            </div>
-          </motion.div>
-
-          <motion.div
-            variants={fadeUp}
-            className="mt-10 flex flex-col items-center gap-3 sm:flex-row"
-          >
-            <Button as={Link} to="/" variant="secondary">
+          </ol>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Button as={Link} to="/booking" arrow="forward">
+              I agree, continue
+            </Button>
+            <Button as={Link} to="/" variant="outline">
               Back to Home
             </Button>
-            <Button as={Link} to="/booking" variant="primary">
-              I agree &amp; continue
-            </Button>
-          </motion.div>
-        </GlassPanel>
-      </motion.div>
-    </section>
+          </div>
+        </div>
+
+        <aside className="lg:col-span-4">
+          <div className="bg-butter p-7 lg:sticky lg:top-28">
+            <h2 className="text-2xl font-bold tracking-[-0.02em]">Questions first?</h2>
+            <p className="mt-5">Email</p>
+            <a href={`mailto:${contactInfo.email}`} className="text-link [overflow-wrap:anywhere]">
+              {contactInfo.email}
+            </a>
+            <p className="mt-5">WhatsApp</p>
+            <a href={contactInfo.whatsapp} target="_blank" rel="noopener noreferrer" className="text-link">
+              {contactInfo.phoneDisplay}
+            </a>
+          </div>
+        </aside>
+      </section>
+    </>
   );
 }
 

@@ -1,33 +1,23 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { getLenis } from "../lib/lenisSingleton";
+import { scrollToTarget } from "../lib/lenisSingleton";
 
+// Scrolls to the section named in the URL hash, or to the top without one.
+// Within a page the scroll is animated; arriving from another page it jumps.
 export function useHashScroll() {
-  const location = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const previousPath = useRef(null);
 
   useEffect(() => {
+    const samePage = previousPath.current === pathname;
+
     const frame = window.requestAnimationFrame(() => {
-      const lenis = getLenis();
-
-      if (location.hash) {
-        const id = location.hash.slice(1);
-        const el = document.getElementById(id);
-        if (!el) return;
-        if (lenis) {
-          lenis.scrollTo(el, { offset: 0, immediate: false });
-        } else {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-        return;
-      }
-
-      if (lenis) {
-        lenis.scrollTo(0, { immediate: true });
-      } else {
-        window.scrollTo({ top: 0, behavior: "auto" });
-      }
+      previousPath.current = pathname;
+      const target = hash ? document.getElementById(hash.slice(1)) : 0;
+      if (target === null) return;
+      scrollToTarget(target, { immediate: !samePage });
     });
 
     return () => window.cancelAnimationFrame(frame);
-  }, [location.pathname, location.hash]);
+  }, [pathname, hash, key]);
 }
