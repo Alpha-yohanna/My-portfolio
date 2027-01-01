@@ -16,8 +16,8 @@ function Services() {
             What I can build for you
           </h2>
           <p className="max-w-md text-lg leading-relaxed lg:col-span-5">
-            For businesses and individuals who want to look professional online
-            and make it easy for customers to reach them.
+            For business owners, brands and celebrities who want a professional
+            home online that customers and fans can find and use.
           </p>
         </motion.div>
 

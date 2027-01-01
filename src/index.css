@@ -167,6 +167,57 @@ p {
   }
 }
 
+/* Chat assistant */
+.chat-launcher {
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.chat-panel {
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+}
+
+.chat-panel[open] {
+  display: flex;
+  animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chat-panel::backdrop {
+  background: #000;
+}
+
+@media (min-width: 640px) {
+  .chat-launcher {
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+
+  .chat-panel {
+    inset: auto 1.5rem 1.5rem auto;
+    width: 25rem;
+    height: min(40rem, calc(100dvh - 3rem));
+    border: 2px solid #000;
+    box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.55);
+  }
+}
+
+.chat-dot {
+  animation: chat-dot 1.2s ease-in-out calc(var(--i, 0) * 0.16s) infinite;
+}
+
+@keyframes chat-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
 .page-in {
   animation: page-in 0.6s ease-out backwards;
 }
@@ -184,20 +235,9 @@ p {
   }
 }
 
-@keyframes portrait-in {
-  from {
-    opacity: 0;
-    transform: translateX(40px);
-  }
-}
-
 .rise {
   animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   animation-delay: calc(var(--i, 0) * 70ms);
-}
-
-.portrait-in {
-  animation: portrait-in 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

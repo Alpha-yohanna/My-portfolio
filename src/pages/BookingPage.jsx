@@ -2,13 +2,12 @@ import { Link } from "react-router-dom";
 import Button from "../components/ui/Button";
 import PageHeader from "../components/ui/PageHeader";
 import { bookingDetails, bookingSteps } from "../data/bookingSteps";
+import { contactInfo } from "../data/siteData";
 import { usePageMeta } from "../hooks/usePageMeta";
-
-const CALENDLY_URL = "https://calendly.com/alphayohanna33/new-meeting";
 
 function BookButton() {
   return (
-    <Button as="a" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" arrow="external">
+    <Button as="a" href={contactInfo.calendly} target="_blank" rel="noopener noreferrer" arrow="external">
       Book a Call Now
     </Button>
   );

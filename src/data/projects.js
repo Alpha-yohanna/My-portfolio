@@ -1,9 +1,29 @@
 // In display order. Each project gets its own page at /projects/{id}.
-// Only give a project a `liveUrl` or `sourceUrl` if visitors should be able to
-// open it. Images live in public/images/projects as {image}-desktop-960.webp,
+// Only give a project a `liveUrl` if visitors should be able to open it.
+// Images live in public/images/projects as {image}-desktop-960.webp,
 // {image}-desktop-1920.webp (16:10) and {image}-mobile-480.webp (390:844).
 // `gallery` lists further desktop screenshots for the project page.
 export const projects = [
+  {
+    id: "digital-agency",
+    name: "Digital Agency",
+    category: "Agency website",
+    ground: "black",
+    image: "agency",
+    desktopAlt:
+      "Digital Agency homepage on desktop, with the headline Increase Your Customers Loyalty and Satisfaction",
+    mobileAlt: "Digital Agency homepage on a phone",
+    description:
+      "A professional digital agency website featuring service presentations, a functional contact form, Supabase backend integration, and an admin dashboard for managing incoming leads.",
+    features: [
+      "Service presentations",
+      "A functional contact form",
+      "Supabase backend integration",
+      "An admin dashboard for managing incoming leads",
+    ],
+    stack: ["React", "Tailwind CSS", "Supabase"],
+    liveUrl: "https://digitalagency.alphayohanna.com/",
+  },
   {
     id: "teamhub",
     name: "TeamHub",
@@ -34,30 +54,7 @@ export const projects = [
       "Project boards for organising tasks",
     ],
     stack: ["React", "Vite", "Supabase Auth", "Supabase Realtime", "PostgreSQL"],
-    liveUrl: "https://teamhub.alphayohanna.com",
-    sourceUrl: "https://github.com/Alpha-Yohanna/TeamHub",
     note: "Screens show sample data.",
-  },
-  {
-    id: "digital-agency",
-    name: "Digital Agency Website",
-    category: "Agency website",
-    ground: "black",
-    image: "agency",
-    desktopAlt:
-      "Digital Agency homepage on desktop, with the headline Increase Your Customers Loyalty and Satisfaction",
-    mobileAlt: "Digital Agency homepage on a phone",
-    description:
-      "A marketing site for a digital agency. It presents the services clearly, then gives visitors a direct way to get in touch.",
-    features: [
-      "Responsive design for every screen",
-      "Clear presentation of each service",
-      "A contact form that saves every enquiry",
-      "A private dashboard for reading enquiries",
-    ],
-    stack: ["React", "Tailwind CSS", "Supabase"],
-    liveUrl: "https://digitalagency.alphayohanna.com/",
-    sourceUrl: "https://github.com/Alpha-Yohanna/DigitalAgency",
   },
   {
     id: "dominion-city",
