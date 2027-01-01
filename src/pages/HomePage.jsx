@@ -1,34 +1,28 @@
-import Hero from "../components/hero/Hero";
 import About from "../components/about/About";
-import Capabilities from "../components/capabilities/Capabilities";
-import LiveBuilds from "../components/liveBuilds/LiveBuilds";
-import FeaturedProducts from "../components/featuredProducts/FeaturedProducts";
-import Lab from "../components/lab/Lab";
-import EngineeringStack from "../components/stack/EngineeringStack";
-import Process from "../components/process/Process";
 import Contact from "../components/contact/Contact";
-import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import Expertise from "../components/expertise/Expertise";
+import Hero from "../components/hero/Hero";
+import Process from "../components/process/Process";
+import SelectedWork from "../components/work/SelectedWork";
+import Testimonials from "../components/testimonials/Testimonials";
+import { usePageMeta } from "../hooks/usePageMeta";
 
-function HomePage({ heroReady }) {
-  useDocumentTitle(
-    "Alpha Yohanna — Software Engineer, Product Builder, Creative Technologist",
-  );
+function HomePage() {
+  usePageMeta({
+    title: "Alpha Yohanna | Software Engineer and Product Builder",
+    description:
+      "Alpha Yohanna is a software engineer and product builder creating responsive web applications, backend systems and practical AI features that solve real problems.",
+  });
 
   return (
     <>
-      <Hero heroReady={heroReady} />
-
-      <div className="mx-auto max-w-6xl px-5">
+      <Hero />
+      <SelectedWork />
+      <Expertise />
       <About />
-      <Capabilities />
-      <LiveBuilds />
-      <FeaturedProducts />
-      <Lab />
-      <EngineeringStack />
       <Process />
+      <Testimonials />
       <Contact />
-
-      </div>
     </>
   );
 }

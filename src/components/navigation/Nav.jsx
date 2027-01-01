@@ -1,163 +1,118 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { useLocation, useNavigate } from "react-router-dom";
+import clsx from "clsx";
+import { Link, useLocation } from "react-router-dom";
 import { navItems } from "../../data/navigation";
-import CommandMenu from "./CommandMenu";
+import { getLenis } from "../../lib/lenisSingleton";
 import Button from "../ui/Button";
 import Logo from "../ui/Logo";
-import { scrollToTarget } from "../../lib/lenisSingleton";
+import MobileMenu from "./MobileMenu";
+
+function useActiveSection(pathname) {
+  const [active, setActive] = useState("home");
+
+  useEffect(() => {
+    if (pathname !== "/") return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries.find((entry) => entry.isIntersecting);
+        if (current) setActive(current.target.id);
+      },
+      { rootMargin: "-45% 0px -55% 0px" },
+    );
+
+    navItems.forEach(({ id }) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  return pathname === "/" ? active : null;
+}
 
 function Nav() {
+  const { pathname } = useLocation();
   const [hidden, setHidden] = useState(false);
-  const [elevated, setElevated] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
   const lastScrollY = useRef(0);
-  const menuButtonRef = useRef(null);
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const closeMenu = () => {
-    if (menuOpen) {
-      menuButtonRef.current?.focus();
-    }
-    setMenuOpen(false);
-  };
+  const active = useActiveSection(pathname);
 
   useEffect(() => {
     const handleScroll = () => {
-      const currentY = window.scrollY;
-      setElevated(currentY > 24);
-      setHidden(currentY > lastScrollY.current && currentY > 160);
-      lastScrollY.current = currentY;
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      // Ignore tiny movements so the bar doesn't flicker on touch screens.
+      if (Math.abs(y - lastScrollY.current) < 6) return;
+      setHidden(y > lastScrollY.current && y > 240);
+      lastScrollY.current = y;
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    if (location.pathname !== "/") return undefined;
+  const openMenu = () => {
+    getLenis()?.stop();
+    setMenuOpen(true);
+  };
 
-    const sections = navItems
-      .map((item) => document.getElementById(item.section))
-      .filter(Boolean);
-
-    if (sections.length === 0) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visible) setActiveSection(visible.target.id);
-      },
-      { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [location.pathname]);
-
-  const goToSection = (sectionId) => {
-    closeMenu();
-
-    if (!sectionId) {
-      if (location.pathname === "/") {
-        scrollToTarget(0);
-      } else {
-        navigate("/");
-      }
-      return;
-    }
-
-    if (location.pathname === "/") {
-      scrollToTarget(`#${sectionId}`);
-    } else {
-      navigate(`/#${sectionId}`);
-    }
+  const closeMenu = () => {
+    getLenis()?.start();
+    setMenuOpen(false);
   };
 
   return (
     <>
-      <motion.header
-        animate={{ y: hidden ? -100 : 0 }}
-        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed inset-x-0 top-0 z-50 border-b border-white/10 transition-colors duration-500 ${
-          elevated ? "bg-black/85 backdrop-blur-md" : "bg-black/40"
-        }`}
+      <header
+        className={clsx(
+          "fixed inset-x-0 top-0 z-50 text-black transition-[transform,background-color] duration-500 ease-premium focus-within:translate-y-0",
+          hidden && "-translate-y-full",
+          scrolled ? "bg-cream shadow-[0_1px_0_rgba(0,0,0,0.12)]" : "bg-yellow",
+        )}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
-          <button
-            type="button"
-            onClick={() => goToSection(null)}
-            aria-label="Go to homepage"
-            className="flex items-center gap-2.5"
-          >
-            <Logo className="h-8 w-auto" />
-            <span className="hidden flex-col text-left font-mono text-[10px] uppercase leading-tight tracking-[0.15em] text-ink-dim sm:flex">
-              <span>Alpha</span>
-              <span>Yohanna</span>
-            </span>
-          </button>
+        <div className="shell flex h-20 items-center justify-between gap-6">
+          <Link to="/" aria-label="Alpha Yohanna, home">
+            <Logo />
+          </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
-            {navItems.map((item) => {
-              const isActive = activeSection === item.section;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => goToSection(item.section)}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`relative pb-1 font-mono text-xs uppercase tracking-[0.15em] transition-colors ${
-                    isActive ? "text-ink" : "text-ink-dim hover:text-ink"
-                  }`}
-                >
-                  {item.label}
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className="absolute inset-x-0 -bottom-0.5 h-px bg-ink"
-                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    />
-                  )}
-                </button>
-              );
-            })}
+          <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
+            {navItems.slice(0, -1).map(({ id, label }) => (
+              <Link
+                key={id}
+                to={id === "home" ? "/" : `/#${id}`}
+                aria-current={active === id ? "true" : undefined}
+                className={clsx(
+                  "relative py-2 text-base font-medium after:absolute after:inset-x-0 after:bottom-0.5 after:h-0.5 after:origin-left after:bg-black after:transition-transform after:duration-500 after:ease-premium hover:after:scale-x-100",
+                  active === id ? "after:scale-x-100" : "after:scale-x-0",
+                )}
+              >
+                {label}
+              </Link>
+            ))}
+            <Button as={Link} to="/#contact" arrow="forward" className="!min-h-12 !px-6 !py-2">
+              Contact
+            </Button>
           </nav>
 
-          <div className="hidden md:block">
-            <Button
-              variant="secondary"
-              className="!rounded-full !px-6 !py-2.5 text-xs"
-              onClick={() => goToSection("contact")}
-            >
-              Let's Talk ↗
-            </Button>
-          </div>
-
           <button
-            ref={menuButtonRef}
             type="button"
-            onClick={() => setMenuOpen(true)}
+            onClick={openMenu}
             aria-haspopup="dialog"
-            aria-expanded={menuOpen}
             aria-label="Open menu"
-            className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 md:hidden"
+            className="-mr-2 grid h-12 w-12 place-items-center lg:hidden"
           >
-            <span className="h-px w-5 bg-ink transition-colors" />
-            <span className="h-px w-5 bg-ink transition-colors" />
+            <span aria-hidden="true" className="space-y-[7px]">
+              <span className="block h-[3px] w-7 bg-black" />
+              <span className="block h-[3px] w-7 bg-black" />
+            </span>
           </button>
         </div>
-      </motion.header>
+      </header>
 
-      <CommandMenu
-        open={menuOpen}
-        onClose={closeMenu}
-        onSelect={(item) => goToSection(item.section)}
-      />
+      <MobileMenu open={menuOpen} onClose={closeMenu} />
     </>
   );
 }

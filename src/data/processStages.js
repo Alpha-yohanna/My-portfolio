@@ -1,10 +1,10 @@
 export const processStages = [
-  { number: "01", title: "Idea", description: "Start from a real problem, not a feature wishlist." },
-  { number: "02", title: "Research", description: "Understand who it's for and what already exists." },
-  { number: "03", title: "Architecture", description: "Decide how the pieces fit together before writing product code." },
-  { number: "04", title: "Design", description: "Shape the interface around how people will actually use it." },
-  { number: "05", title: "Engineering", description: "Build it properly — clean components, sensible structure, code that's easy to change later." },
-  { number: "06", title: "Test", description: "Check it actually works, on real devices, not just in theory." },
-  { number: "07", title: "Deploy", description: "Ship it to production, not just to a demo." },
-  { number: "08", title: "Iterate", description: "Use real feedback to decide what changes next." },
+  { title: "Understand", description: "We start with the problem: who has it, what it costs them, and what a good outcome looks like." },
+  { title: "Research", description: "I look at the people it is for, what already exists, and where the current options fall short." },
+  { title: "Architecture", description: "I decide how the pieces fit together before any product code is written." },
+  { title: "Design", description: "The interface takes shape around how people will actually use it." },
+  { title: "Engineering", description: "I build with clean components and sensible structure, so the code is easy to change later." },
+  { title: "Testing", description: "Everything is checked on real screens and devices, including the awkward cases." },
+  { title: "Deployment", description: "The product goes live on production infrastructure, ready for real users." },
+  { title: "Iteration", description: "Real feedback decides what to improve next." },
 ];

@@ -1,33 +1,17 @@
-export const ease = {
-  premium: [0.16, 1, 0.3, 1],
-};
-
-export const duration = {
-  fast: 0.3,
-  base: 0.6,
-  slow: 1,
-};
+const premium = [0.16, 1, 0.3, 1];
 
 export const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: duration.base, ease: ease.premium },
-  },
+  hidden: { opacity: 0, y: 28 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: premium } },
 };
 
-export const fadeIn = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { duration: duration.base, ease: ease.premium },
-  },
-};
-
-export const staggerChildren = (stagger = 0.08) => ({
+export const stagger = (delay = 0.08) => ({
   hidden: {},
-  visible: {
-    transition: { staggerChildren: stagger },
-  },
+  visible: { transition: { staggerChildren: delay } },
 });
+
+export const inViewProps = {
+  initial: "hidden",
+  whileInView: "visible",
+  viewport: { once: true, margin: "0px 0px -80px 0px" },
+};

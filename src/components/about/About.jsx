@@ -1,123 +1,69 @@
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { fadeUp, staggerChildren } from "../../lib/motion";
-import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { fadeUp, inViewProps, stagger } from "../../lib/motion";
 
-const PROFILE_IMAGES = [
-  "/Alpha1.jpeg",
-  "/Alpha2.jpeg",
-  "/Alpha3.jpeg",
-  "/Alpha4.jpeg",
-  "/Alpha5.jpeg",
-  "/Alpha6.jpeg",
-  "/Alpha7.jpeg",
-  "/Hero.jpeg",
+const roles = [
+  "Software Engineer",
+  "Product Builder",
+  "Creative Technologist",
+  "Digital Solutions Developer",
+  "AI Explorer",
 ];
-
-function ProfileImageCarousel() {
-  const [activeImage, setActiveImage] = useState(0);
-  const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    PROFILE_IMAGES.forEach((src) => {
-      const image = new Image();
-      image.src = src;
-    });
-
-    const interval = window.setInterval(() => {
-      setActiveImage((current) => (current + 1) % PROFILE_IMAGES.length);
-    }, 4000);
-
-    return () => window.clearInterval(interval);
-  }, []);
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.96 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative mx-auto aspect-[978/700] w-full max-w-sm overflow-hidden rounded-3xl border border-white/10"
-    >
-      {PROFILE_IMAGES.map((src, index) => {
-        const isActive = index === activeImage;
-
-        return (
-          <img
-            key={src}
-            src={src}
-            alt={isActive ? "Alpha Yohanna" : ""}
-            aria-hidden={!isActive}
-            width={index === 7 ? 978 : index === 0 ? 1080 : 809}
-            height={index === 7 ? 700 : 1080}
-            decoding="async"
-            className={`absolute inset-0 h-full w-full object-cover grayscale transition-all group-hover:grayscale-0 ${
-              reducedMotion ? "duration-0" : "duration-700"
-            }`}
-            style={{
-              opacity: isActive ? 1 : 0,
-              objectPosition: index === 7 ? "center" : "center 30%",
-            }}
-          />
-        );
-      })}
-    </motion.div>
-  );
-}
 
 function About() {
   return (
-    <section id="about" className="py-28 md:py-36">
-      <div className="grid items-center gap-16 md:grid-cols-[1.1fr_0.9fr] md:gap-20">
-        <motion.div
-          variants={staggerChildren(0.1)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-        >
-          <motion.p
-            variants={fadeUp}
-            className="font-mono text-xs uppercase tracking-[0.3em] text-accent-soft"
-          >
-            About
-          </motion.p>
+    <section id="about" className="overflow-hidden bg-black text-cream">
+      <div className="shell pt-24 md:pt-36">
+        <motion.h2 {...inViewProps} variants={fadeUp} className="max-w-5xl text-section font-extrabold text-yellow">
+          Engineering, design and product thinking in one person.
+        </motion.h2>
 
-          <motion.h2
-            variants={fadeUp}
-            className="mt-6 font-display text-display-md text-ink"
-          >
-            Software Engineer.
-            <br />
-            Product Builder.
-            <br />
-            Creative Technologist.
-          </motion.h2>
+        <div className="mt-12 grid gap-x-16 gap-y-10 md:mt-16 lg:grid-cols-12">
+          <motion.div {...inViewProps} variants={stagger(0.1)} className="lg:order-2 lg:col-span-6 lg:pb-36">
+            <motion.p variants={fadeUp} className="text-title font-bold">
+              I build software people can rely on, and I care about how it feels
+              to use.
+            </motion.p>
 
-          <motion.div
-            variants={fadeUp}
-            className="mt-8 max-w-xl space-y-5 text-base leading-8 text-ink-dim sm:text-lg"
-          >
-            <p>
-              I build software people actually use — from responsive web
-              platforms to mobile products and the backend systems that hold
-              them together. My work sits where clean engineering meets
-              considered design.
-            </p>
-            <p>
-              I start by understanding the problem before writing a line of
-              code, then build in stages — architecture, interface,
-              iteration — so what ships is both reliable and deliberate.
-            </p>
-            <p>
-              Lately I'm drawn to products that pair practical utility with
-              intelligent systems: tools that quietly make people's work
-              easier, with automation and AI used only where they earn their
-              place.
-            </p>
+            <motion.div variants={fadeUp} className="mt-7 max-w-xl space-y-5 text-lg leading-relaxed text-[#d1d1d1]">
+              <p>
+                Before I write any code, I want to understand the problem and the
+                people who live with it. Then I work in stages, from architecture
+                to interface to iteration, so each decision has a reason behind it.
+              </p>
+              <p>
+                That is how I built TeamHub, a workspace where teams talk and
+                plan together, and a church platform where members register and
+                check in to services.
+              </p>
+              <p>
+                I use AI and automation where they make someone&rsquo;s work
+                easier, and leave them out where they don&rsquo;t.
+              </p>
+            </motion.div>
+
+            <motion.ul variants={fadeUp} className="mt-10 flex max-w-xl flex-wrap gap-x-8 gap-y-3 border-t border-white/25 pt-6 font-semibold">
+              {roles.map((role) => (
+                <li key={role}>{role}</li>
+              ))}
+            </motion.ul>
           </motion.div>
-        </motion.div>
 
-        <ProfileImageCarousel />
+          {/* The photograph's black backdrop disappears into the section, and its
+              lower edge lines up with the end of the section. */}
+          <motion.div {...inViewProps} variants={fadeUp} className="-mx-5 self-end sm:mx-auto sm:max-w-[560px] lg:order-1 lg:col-span-6 lg:-ml-12 lg:mr-0 lg:max-w-none">
+            <img
+              src="/images/alpha-portrait-1254.webp"
+              srcSet="/images/alpha-portrait-768.webp 768w, /images/alpha-portrait-1254.webp 1254w"
+              sizes="(min-width: 1400px) 670px, (min-width: 1024px) 48vw, (min-width: 640px) 560px, 100vw"
+              width="1254"
+              height="1254"
+              loading="lazy"
+              decoding="async"
+              alt="Portrait of Alpha Yohanna in a navy suit and orange tie"
+              className="block h-auto w-full"
+            />
+          </motion.div>
+        </div>
       </div>
     </section>
   );

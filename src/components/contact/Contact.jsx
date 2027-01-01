@@ -1,89 +1,63 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import Button from "../ui/Button";
-import GlassPanel from "../ui/GlassPanel";
 import { contactInfo } from "../../data/siteData";
-import { fadeUp, staggerChildren } from "../../lib/motion";
+import { fadeUp, inViewProps, stagger } from "../../lib/motion";
+import Arrow from "../ui/Arrow";
+import Button from "../ui/Button";
+
+const external = { target: "_blank", rel: "noopener noreferrer" };
+
+const channels = [
+  { label: "Email", value: contactInfo.email, href: `mailto:${contactInfo.email}` },
+  { label: "Phone", value: contactInfo.phoneDisplay, href: `tel:${contactInfo.phoneTel}` },
+  { label: "WhatsApp", value: "Message me directly", href: contactInfo.whatsapp, ...external },
+];
 
 function Contact() {
   return (
-    <section
-      id="contact"
-      className="border-t border-white/5 py-28 text-center md:py-36"
-    >
-      <motion.div
-        variants={staggerChildren(0.1)}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-80px" }}
-      >
-        <motion.p
-          variants={fadeUp}
-          className="font-mono text-xs uppercase tracking-[0.3em] text-accent-soft"
-        >
-          Contact
-        </motion.p>
+    <section id="contact" className="bg-yellow">
+      <motion.div {...inViewProps} variants={stagger(0.1)} className="shell grid gap-14 py-24 md:py-36 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-6">
+          <motion.h2 variants={fadeUp} className="text-hero font-extrabold">
+            Have something worth building?
+          </motion.h2>
+          <motion.p variants={fadeUp} className="mt-7 max-w-lg text-lg leading-relaxed md:text-xl md:leading-relaxed">
+            Tell me about the product, the problem or the role. A rough idea is
+            enough to start with.
+          </motion.p>
+          <motion.div variants={fadeUp} className="mt-9">
+            <Button as={Link} to="/booking" arrow="forward">
+              Start a Project
+            </Button>
+          </motion.div>
+        </div>
 
-        <motion.h2
-          variants={fadeUp}
-          className="mx-auto mt-4 max-w-2xl font-display text-display-lg text-ink"
-        >
-          Let's build something.
-        </motion.h2>
-
-        <motion.p
-          variants={fadeUp}
-          className="mx-auto mt-5 max-w-md text-base leading-8 text-ink-dim"
-        >
-          Have an idea, product, or problem worth solving?
-        </motion.p>
-
-        <motion.div variants={fadeUp} className="mt-10 flex justify-center">
-          <Button as={Link} to="/booking" variant="primary">
-            Start a Project ↗
-          </Button>
+        <motion.div variants={fadeUp} className="lg:col-span-6 lg:self-end">
+          <ul className="border-t-2 border-black">
+            {channels.map(({ label, value, ...link }) => (
+              <li key={label} className="border-b-2 border-black">
+                <a {...link} className="group flex items-center justify-between gap-5 py-6">
+                  <span className="min-w-0">
+                    <span className="block text-base">{label}</span>
+                    <span className="mt-1 block text-xl font-bold tracking-[-0.02em] [overflow-wrap:anywhere] sm:text-2xl">
+                      {value}
+                    </span>
+                  </span>
+                  <Arrow
+                    external
+                    className="h-7 w-7 transition-transform duration-300 ease-premium group-hover:-translate-y-1 group-hover:translate-x-1"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6">
+            Ready to go ahead?{" "}
+            <Link to="/terms" className="text-link">
+              Review the project terms
+            </Link>
+          </p>
         </motion.div>
-
-        <motion.div
-          variants={fadeUp}
-          className="mx-auto mt-16 grid max-w-xl gap-4 text-left sm:grid-cols-2"
-        >
-          <GlassPanel as="a" href={`tel:${contactInfo.phoneTel}`} className="p-6 transition-colors hover:border-white/20">
-            <p className="font-mono text-xs uppercase tracking-wide text-ink-dim">
-              Phone
-            </p>
-            <p className="mt-2 text-lg text-ink">{contactInfo.phoneDisplay}</p>
-          </GlassPanel>
-
-          <GlassPanel as="a" href={`mailto:${contactInfo.email}`} className="p-6 transition-colors hover:border-white/20">
-            <p className="font-mono text-xs uppercase tracking-wide text-ink-dim">
-              Email
-            </p>
-            <p className="mt-2 break-all text-lg text-ink">{contactInfo.email}</p>
-          </GlassPanel>
-        </motion.div>
-
-        <motion.p variants={fadeUp} className="mt-8 text-sm text-ink-dim">
-          Prefer WhatsApp?{" "}
-          <a
-            href={contactInfo.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-accent-soft underline-offset-4 hover:underline"
-          >
-            Message directly
-          </a>
-        </motion.p>
-
-        <motion.p variants={fadeUp} className="mt-16 text-sm text-ink-dim">
-          Working together?{" "}
-          <Link
-            to="/terms"
-            className="text-accent-soft underline-offset-4 hover:underline"
-          >
-            Review the project terms
-          </Link>
-        </motion.p>
       </motion.div>
     </section>
   );
