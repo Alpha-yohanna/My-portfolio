@@ -2,6 +2,7 @@ export const featuredProducts = [
   {
     slug: "verirent",
     name: "VeriRent",
+    summary: "A rental app that keeps a clear, shared record of what landlords and tenants agreed.",
     category: "Property Technology / Rental Platform",
     platform: "Mobile Application",
     theme: "mobile",
@@ -33,6 +34,7 @@ export const featuredProducts = [
   {
     slug: "yangnews",
     name: "YangNews",
+    summary: "A news and publishing platform designed to stay readable when the connection drops.",
     category: "Global News & Publishing Platform",
     platform: "Web & Mobile",
     theme: "editorial",
@@ -64,6 +66,7 @@ export const featuredProducts = [
   {
     slug: "lifeline",
     name: "Lifeline",
+    summary: "An app for setting money aside in advance, so airtime or data is quick to buy in an emergency.",
     category: "Emergency Connectivity / Digital Wallet",
     platform: "Mobile Application",
     theme: "connectivity",

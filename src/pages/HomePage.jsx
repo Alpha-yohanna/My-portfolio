@@ -4,6 +4,7 @@ import Expertise from "../components/expertise/Expertise";
 import Hero from "../components/hero/Hero";
 import Process from "../components/process/Process";
 import SelectedWork from "../components/work/SelectedWork";
+import Testimonials from "../components/testimonials/Testimonials";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 function HomePage() {
@@ -16,10 +17,11 @@ function HomePage() {
   return (
     <>
       <Hero />
-      <About />
-      <Expertise />
       <SelectedWork />
+      <Expertise />
+      <About />
       <Process />
+      <Testimonials />
       <Contact />
     </>
   );

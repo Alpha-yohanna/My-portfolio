@@ -4,6 +4,7 @@ import Arrow from "./Arrow";
 const variants = {
   black: "border-black bg-black text-white hover:text-yellow",
   yellow: "border-yellow bg-yellow text-black hover:border-cream hover:bg-cream",
+  light: "border-cream text-cream hover:bg-cream hover:text-black",
   outline: "border-black text-black hover:bg-black hover:text-yellow",
 };
 

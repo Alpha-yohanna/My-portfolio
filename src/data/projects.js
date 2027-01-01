@@ -7,7 +7,7 @@ export const projects = [
   {
     id: "teamhub",
     name: "TeamHub",
-    category: "Flagship project, team collaboration platform",
+    category: "Flagship project: team collaboration platform",
     image: "teamhub",
     desktopAlt:
       "TeamHub messages on desktop, with a list of channels beside a team conversation",
@@ -18,23 +18,9 @@ export const projects = [
       "Secure sign-up and sign-in, shared workspaces, real-time channels and direct messages, project boards, and data that stays saved between sessions.",
     stack: ["React", "Vite", "Supabase Auth", "Supabase Realtime", "PostgreSQL"],
     liveUrl: "https://teamhub.alphayohanna.com",
-    liveLabel: "View Live",
     sourceUrl: "https://github.com/Alpha-Yohanna/TeamHub",
-    // Real screens from the app, filled with sample people and content.
-    gallery: [
-      {
-        image: "teamhub-dashboard",
-        alt: "TeamHub dashboard with member, project and task totals above an activity chart",
-        caption: "The dashboard gives workspace owners a quick view of people, projects and activity.",
-      },
-      {
-        image: "teamhub-board",
-        alt: "A TeamHub project board with tasks sorted into columns by progress",
-        caption: "Project boards show what is planned, in progress, in review and done. All screens use sample data.",
-      },
-    ],
+    note: "Screens show sample data.",
     flagship: true,
-    wide: true,
   },
   {
     id: "digital-agency",
@@ -50,7 +36,7 @@ export const projects = [
       "Responsive interface, services presentation, a contact form that saves each enquiry, and a password-protected admin dashboard for reading them.",
     stack: ["React", "Tailwind CSS", "Supabase"],
     liveUrl: "https://digitalagency.alphayohanna.com/",
-    wide: true,
+    sourceUrl: "https://github.com/Alpha-Yohanna/DigitalAgency",
   },
   {
     id: "dominion-city",
@@ -93,6 +79,5 @@ export const projects = [
     focus:
       "Energy-sector positioning, service and product structure, and a step-by-step calculator interface connected to the company's existing quotation service.",
     stack: ["React", "Vite"],
-    wide: true,
   },
 ];

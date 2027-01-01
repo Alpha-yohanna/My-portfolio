@@ -5,13 +5,6 @@ export const fadeUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: premium } },
 };
 
-// A panel in the section's background colour that slides off an image. Clipping
-// the image itself would stop the browser from lazy-loading it in advance.
-export const curtain = {
-  hidden: { scaleY: 1 },
-  visible: { scaleY: 0, transition: { duration: 1.1, ease: premium } },
-};
-
 export const stagger = (delay = 0.08) => ({
   hidden: {},
   visible: { transition: { staggerChildren: delay } },
