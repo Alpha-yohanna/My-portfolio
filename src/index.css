@@ -167,6 +167,29 @@ p {
   }
 }
 
+/* The homepage headline */
+.hero-word {
+  display: inline-block;
+  animation: hero-word 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 110ms) backwards;
+}
+
+@keyframes hero-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) rotate(2deg);
+  }
+}
+
+.hero-caret {
+  animation: hero-caret 1s steps(1) infinite;
+}
+
+@keyframes hero-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* Chat assistant */
 .chat-launcher {
   right: max(1rem, env(safe-area-inset-right));
